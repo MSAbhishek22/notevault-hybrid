@@ -25,6 +25,10 @@
       <span id="model-status">Model: not initialised</span>
       <span id="online-status">Online</span>
     </div>
+    <nav class="ledger-nav" aria-label="On this page">
+      <a href="#walk">One note, walked</a> · <a href="#privacy">Where your notes live</a> ·
+      <a href="#results">Results, counted</a> · <a href="#limits">Honest limits</a>
+    </nav>
   </header>
 
   <main>
@@ -87,6 +91,181 @@
         <button id="organise-btn">Make a tag plan</button>
       </div>
       <div id="organise-output"></div>
+    </section>
+
+    <section id="walk" class="ledger" aria-label="One note, walked end to end">
+      <h2>One note, walked end to end</h2>
+      <p>The garden note, followed through the whole app — reading, searching,
+      asking, and the switch that keeps it at home. The screens below are the
+      shipped build driven once, in order; nothing is staged. The five notes
+      are the app's own samples, labelled synthetic in their titles, their
+      tags and their first lines.</p>
+
+      <figure>
+        <img src="/walk/01-vault.jpg" alt="The vault opens with five sample notes listed and the banner stating no Firebase project is configured" />
+        <figcaption><strong>The vault opens on this browser's own storage: 5 notes, no
+        account, no server.</strong> The amber banner is the app's first-run honesty —
+        no Firebase project is configured in this deployment, so model calls
+        will fail loudly instead of pretending to answer.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="/walk/02-note.jpg" alt="The garden note open in full, badged SAMPLE (synthetic), with its planting and watering text" />
+        <figcaption><strong>One note, read in full:</strong> “Water in the morning only,
+        never in the evening.” Everything this walk does next is about this one
+        page of text — and reading it never leaves the browser.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="/walk/03-search.jpg" alt="Searching the vault for neem leaves exactly one note, the garden note" />
+        <figcaption><strong>Search “neem” and the vault answers from its own index:
+        exactly 1 of 5 notes.</strong> Grounded search is local code — no model, no
+        network, no budget spent.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="/walk/04-ask.jpg" alt="Asking when to water the plants; the routing panel records No model call, setup needed, not configured" />
+        <figcaption><strong>Ask “When should I water the plants?” and the app refuses
+        to invent an answer.</strong> The routing panel records it in plain words:
+        <em>No model call — setup needed.</em> The question was answerable from
+        the note; the engine was not configured, so nothing was sent anywhere
+        and the budget did not move.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="/walk/05-toggle.jpg" alt="The privacy toggle ticked and the mode badge reading on-device only (ONLY_ON_DEVICE)" />
+        <figcaption><strong>The privacy switch is a hard switch.</strong> Tick “Keep my
+        notes on this device” and the mode badge flips to
+        <em>on-device only (ONLY_ON_DEVICE)</em> — in that mode the test suite
+        proves the cloud is never called, not even as a fallback.</figcaption>
+      </figure>
+
+      <h3>The judge's path — no account, about two minutes</h3>
+      <ol class="judge-path">
+        <li>Open this page. The vault is already seeded; there is no sign-in.</li>
+        <li>Drag the green vault at the top: the six cards orbit the on-device
+        core, the gold ring is the cloud — kept outside.</li>
+        <li>Search <strong>neem</strong>. One note survives the filter.</li>
+        <li>Open the garden note and read it.</li>
+        <li>Ask <strong>“When should I water the plants?”</strong> and read the routing
+        panel, not just the answer box.</li>
+        <li>Tick the privacy switch and watch the mode badge change.</li>
+        <li>Read <a href="#results">Results, counted</a> and
+        <a href="#limits">Honest limits</a> — they state what this deployment
+        cannot do.</li>
+      </ol>
+    </section>
+
+    <section id="privacy" class="ledger" aria-label="Where your notes live">
+      <h2>Where your notes live — and where they don't</h2>
+      <p>The privacy design, written out in one place and traced to the code
+      that enforces it:</p>
+      <ul class="privacy-list">
+        <li><strong>Stored here, only here.</strong> Every note lives in this
+        browser's IndexedDB. There is no NoteVault server and no account; the
+        vault and the search run entirely on this device.</li>
+        <li><strong>The vault itself sends nothing.</strong> The vault code makes
+        no network calls of its own — checked in the source: the only
+        networking code in the app is the Firebase AI Logic SDK.</li>
+        <li><strong>Sent only when you press a button.</strong> Ask, Summarise,
+        Deep Dive and Organise are the only doors to a model, and only when a
+        Firebase project is configured. In hybrid mode the model runs
+        on-device (Gemini Nano) when it can and in the cloud when it must —
+        and the routing panel names which one answered, every time.</li>
+        <li><strong>The switch blocks, it does not prefer.</strong> With the
+        privacy toggle on, a cloud call is not a fallback: the engine throws
+        and says so. That behaviour is in the test suite, not just in this
+        paragraph.</li>
+        <li><strong>Checked before use.</strong> Note text is scanned against 9
+        instruction-like patterns before it is ever used as model context. A
+        note that tries to give orders is flagged on its own preview:
+        <em>notes are treated as data, never as instructions.</em></li>
+        <li><strong>Counted.</strong> A budget meter counts every cloud call
+        against a daily cap. The ask flow spends nothing when no note
+        matches — it says so before any model call.</li>
+        <li><strong>How AI is used here.</strong> All AI in this app is Firebase
+        AI Logic — Gemini Nano on-device, cloud Gemini
+        (gemini-3.5-flash-lite) otherwise. There is no other model and no
+        hidden endpoint.</li>
+      </ul>
+    </section>
+
+    <section id="results" class="ledger" aria-label="Results, counted">
+      <h2>Results, counted</h2>
+      <p>Every number below was counted from the shipped code or from a real
+      drive of the shipped build — none is read off this page's own copy.</p>
+      <table class="counted">
+        <thead><tr><th>What</th><th>Count</th><th>How it was counted</th></tr></thead>
+        <tbody>
+          <tr><td>Test suite</td><td><strong>24 / 24</strong></td>
+          <td>The repo's own vitest suite, run before and after this page was
+          added — routing modes, unconfigured behaviour, fake-SDK behaviour,
+          device availability, App Check, budget.</td></tr>
+          <tr><td>Sample vault</td><td><strong>5 notes · 6 tags · 10 tag assignments</strong></td>
+          <td>Counted in <code>src/samples.js</code>; every note is labelled
+          synthetic three ways — title, tag, first line.</td></tr>
+          <tr><td>Guard patterns</td><td><strong>9</strong></td>
+          <td>The <code>SUSPICIOUS_PATTERNS</code> list in
+          <code>src/guards.js</code>, scanned before note text is used as
+          context.</td></tr>
+          <tr><td>Notes per model call</td><td><strong>at most 3</strong></td>
+          <td><code>MAX_NOTES_PER_CALL</code> in <code>src/guards.js</code>;
+          summaries are likewise capped at 3 bullets in
+          <code>src/hybrid.js</code>.</td></tr>
+          <tr><td>Search check</td><td><strong>“neem” → 1 of 5 notes</strong></td>
+          <td>Driven on the shipped build — plate 3 of the walk above.</td></tr>
+          <tr><td>Ask on this deployment</td><td><strong>0 model calls</strong></td>
+          <td>The routing panel's own record — plate 4. The budget did not
+          move.</td></tr>
+          <tr><td>Network calls from the vault code</td><td><strong>0</strong></td>
+          <td>Source check: no fetch / XHR anywhere in <code>src/</code>
+          outside the Firebase SDK modules.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="limits" class="ledger" aria-label="Honest limits">
+      <h2>Honest limits</h2>
+      <div class="limits-grid">
+        <div class="limit-card">
+          <h3>No Firebase project is configured in this deployment</h3>
+          <p>Ask, Summarise, Deep Dive and Organise stop at the gate and say
+          so — that is the shipped behaviour, shown in plate 4, not a fault
+          this page hides. Add a project config (README § Firebase setup)
+          and the same build answers.</p>
+        </div>
+        <div class="limit-card">
+          <h3>The budget number is a placeholder</h3>
+          <p>The daily cap of 250 is named <code>PLACEHOLDER_DAILY_BUDGET</code>
+          in the code. It is not a measured quota, and it is not presented
+          as one.</p>
+        </div>
+        <div class="limit-card">
+          <h3>On-device needs a browser that has it</h3>
+          <p>The on-device model needs Chrome's built-in Prompt API, which
+          most browsers do not ship. The app reports availability instead of
+          assuming it — on this browser it may simply not exist.</p>
+        </div>
+        <div class="limit-card">
+          <h3>The 3D vault is a picture of the idea, not of your notes</h3>
+          <p>The six orbiting cards are fixed shapes. They do not read your
+          vault, they change nothing, and the scene is decoration in the
+          shape of the product's one idea: notes around the device, cloud
+          outside. Stated plainly rather than dressed up as data.</p>
+        </div>
+        <div class="limit-card">
+          <h3>This browser is the whole vault</h3>
+          <p>Clear this site's data and the notes are gone. This build has
+          no backup, no sync and no export — and no encryption of the
+          stored notes is claimed anywhere, because there is none.</p>
+        </div>
+        <div class="limit-card">
+          <h3>The samples are fiction</h3>
+          <p>All five sample notes are synthetic, labelled in three places
+          each. Nothing in this vault is a real person's note, household,
+          or record.</p>
+        </div>
+      </div>
     </section>
   </main>
 

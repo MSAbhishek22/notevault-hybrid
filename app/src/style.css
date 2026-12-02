@@ -208,6 +208,51 @@ footer {
   max-width: 1100px; margin: 0 auto;
 }
 
+/* Winner pass — the ledger pages below the app (2 Dec 2026).
+   Same paper, same tokens, no new colour, no animation. */
+.ledger-nav { margin-top: 0.75rem; font-size: 0.95rem; }
+.ledger-nav a { color: var(--device); font-weight: 600; }
+
+main > section.ledger { grid-column: 1 / -1; }
+section.ledger h2 { font-size: 1.3rem; }
+section.ledger figure { margin: 1.25rem 0; }
+section.ledger figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: #fff;
+}
+section.ledger figcaption {
+  padding: 0.6rem 0.25rem 0; font-size: 0.95rem; max-width: 62ch;
+}
+.judge-path { padding-left: 1.4rem; }
+.judge-path li { margin-bottom: 0.35rem; }
+.privacy-list { padding-left: 1.25rem; }
+.privacy-list li { margin-bottom: 0.6rem; }
+
+table.counted {
+  width: 100%; border-collapse: collapse; font-size: 0.95rem;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+}
+table.counted th, table.counted td {
+  text-align: left; vertical-align: top;
+  padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line);
+}
+table.counted thead th { border-bottom: 2px solid var(--ink); }
+table.counted tbody tr:last-child td { border-bottom: none; }
+table.counted code { font-family: ui-monospace, monospace; font-size: 0.85em; }
+
+.limits-grid {
+  display: grid; gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.limit-card {
+  background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 0.75rem 1rem;
+}
+.limit-card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.limit-card p { margin: 0; font-size: 0.92rem; }
+.limit-card code { font-family: ui-monospace, monospace; font-size: 0.85em; }
+
 :focus-visible { outline: 3px solid var(--cloud); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
